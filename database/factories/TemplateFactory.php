@@ -18,13 +18,19 @@ class TemplateFactory extends Factory
     {
         return [
             //base on the Template model
-            'name' => $this->faker->word . rand(1, 100),
-            'slug' => $this->faker->slug,
-            'image' => "https://placehold.co/600x400/6E5DC6/white",
+            'name' => ucfirst($this->faker->unique()->words(3, true)),
+            'slug' => $this->faker->unique()->slug,
+            'image' => "https://placehold.co/800x500/6E5DC6/white?text=Main+Cover",
+            'gallery' => [
+                "https://placehold.co/800x500/6E5DC6/white?text=Preview+1",
+                "https://placehold.co/800x500/0284c7/white?text=Preview+2",
+                "https://placehold.co/800x500/10b981/white?text=Preview+3",
+                "https://placehold.co/800x500/f59e0b/white?text=Preview+4",
+            ],
             'description' => $this->faker->sentence,
             'category_id' => \App\Models\Category::inRandomOrder()->first()->id,
-            'file_name' => rand(0, 10) . "-" . $this->faker->word . '.zip',
-            'file_url' => $this->faker->url,
+            'file_name' => $this->faker->unique()->slug . '.zip',
+            'file_url' => $this->faker->unique()->url,
             'file_size' => $this->faker->numberBetween(1000, 100000),
             'demo_url' => $this->faker->url,
             'downloads' => $this->faker->numberBetween(0, 1000),

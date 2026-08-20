@@ -38,7 +38,7 @@
     <!-- Page Content -->
     <main class="mt-4">
         <div class="mt-4">
-            {{ $pageTitle }}
+            {{ $pageTitle ?? $header ?? '' }}
         </div>
         <div class="mt-4">
             {{ $slot }}

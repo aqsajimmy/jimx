@@ -20,6 +20,7 @@
                     $navLinks = [
                         ['label' => 'Home', 'route' => 'portal.home'],
                         ['label' => 'About', 'route' => 'portal.about'],
+                        ['label' => 'Projects', 'route' => 'portal.projects'],
                         ['label' => 'Blogs', 'route' => 'portal.blogs'],
                         ['label' => 'Web Templates', 'route' => 'portal.website-templates'],
                         ['label' => 'Contact', 'route' => 'portal.contact'],
